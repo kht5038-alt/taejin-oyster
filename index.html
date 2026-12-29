@@ -435,6 +435,18 @@ body.modal-open{overflow:hidden}
 .admin-status.is-info{color:var(--slate-600);background:var(--bg);padding:9px 12px}
 .admin-status.is-busy{color:#8A5A00;background:#FFF6E5;padding:9px 12px}
 
+/* ---------- 주소 검색 (카카오/Daum 우편번호) ---------- */
+.addr-search-row{display:flex;gap:8px}
+.addr-search-row .addr-zip{flex:1 1 auto;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.addr-search-btn{flex:none;height:50px;padding:0 18px;border-radius:12px;font-size:15px;gap:7px}
+.addr-main[readonly]{cursor:pointer;background:#FAFCFD}
+.addr-main[readonly]:focus{border-color:var(--mint-500);box-shadow:0 0 0 4px rgba(20,184,166,.14)}
+.postcode-backdrop{z-index:130;padding:20px}
+.postcode-modal{max-width:560px;display:flex;flex-direction:column;padding:22px 20px 20px;overflow:hidden}
+.postcode-modal .modal-head{align-items:center;margin-bottom:14px;flex:none}
+.postcode-embed{position:relative;width:100%;height:560px;max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);min-height:280px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.postcode-embed iframe{display:block;width:100% !important;height:100% !important;border:0}
+
 /* ---------- 토스트 ---------- */
 .toast{position:fixed;left:50%;bottom:26px;z-index:200;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:var(--navy-900);color:#fff;font-size:13.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(11,34,57,.3);opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s ease,transform .2s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -531,6 +543,15 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   .mobile-bar-info strong{font-size:18px}
   .mobile-bar-btn{padding:0 14px;font-size:14px;height:46px}
 }
+@media (max-width:600px){
+  .addr-search-btn{padding:0 15px;font-size:14.5px}
+  .postcode-backdrop{align-items:flex-end;padding:0}
+  .postcode-modal{max-width:100%;height:92vh;height:92dvh;max-height:92vh;max-height:92dvh;padding:16px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;animation:sheetIn .24s ease-out}
+  .postcode-modal .modal-head{padding-right:44px;margin-bottom:10px}
+  .postcode-modal .modal-head h2{font-size:18px}
+  .postcode-modal .modal-head p{font-size:12.5px}
+  .postcode-embed{flex:1 1 auto;height:auto;max-height:none;min-height:0;border-radius:12px}
+}
 @media (max-width:360px){
   .container{padding:0 14px}
   .mobile-bar-info strong{font-size:16.5px}
@@ -573,6 +594,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 3.9-1.9 1.5a13 13 0 0 0 5.8 5.8l1.5-1.9 3.9 1.5v2.6a2 2 0 0 1-2.2 2C10.4 19.2 4.8 13.6 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20c.8-3.6 3.5-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h11M4.5 7h.2M4.5 12h.2M4.5 17h.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.2A7 7 0 0 0 5 9.8C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
 </svg>
 
@@ -792,7 +814,13 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
               </div>
               <div class="field span-2">
                 <label for="addressMain">기본 주소 <span class="req" aria-label="필수">*</span></label>
-                <input class="control" type="text" id="addressMain" name="addressMain" autocomplete="street-address" placeholder="도로명 주소를 입력해 주세요" maxlength="120">
+                <div class="addr-search-row">
+                  <label class="sr-only" for="addressZip">우편번호</label>
+                  <input class="control addr-zip" type="text" id="addressZip" name="addressZip" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" maxlength="5">
+                  <button type="button" class="btn btn-primary addr-search-btn" id="addressSearchBtn" aria-haspopup="dialog" aria-controls="postcodeModal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>주소 검색</button>
+                </div>
+                <input class="control addr-main" type="text" id="addressMain" name="addressMain" autocomplete="street-address" placeholder="주소 검색으로 자동 입력돼요" maxlength="120" readonly>
+                <p class="field-hint" id="addressHint">[주소 검색]을 누르면 우편번호와 기본 주소를 한 번에 찾아드려요. 상세 주소는 아래에 적어 주세요.</p>
                 <p class="field-error" role="alert"></p>
               </div>
               <div class="field span-2">
@@ -1181,6 +1209,21 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   </div>
 </div>
 
+<!-- ===== 우편번호 검색 레이어 (카카오/Daum · embed) ===== -->
+<div class="modal-backdrop postcode-backdrop" id="postcodeBackdrop" hidden>
+  <div class="modal postcode-modal" id="postcodeModal" role="dialog" aria-modal="true" aria-labelledby="postcodeTitle" tabindex="-1">
+    <button type="button" class="modal-close" id="postcodeCloseBtn" aria-label="닫기"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <div class="modal-head postcode-head">
+      <span class="modal-check admin-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span>
+      <div>
+        <h2 id="postcodeTitle">주소 검색</h2>
+        <p>도로명·지번·건물명으로 찾은 뒤 주소를 누르면 자동으로 입력돼요.</p>
+      </div>
+    </div>
+    <div class="postcode-embed" id="postcodeEmbed"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
@@ -1269,6 +1312,15 @@ const CONFIG = {
   var lastFocused = null;
   var wasSameRecipient = true;
   var wasSameDepositor = true;
+  // 카카오 안내(2026-12): t1.daumcdn.net 주소는 2026년 12월 말 종료 예정 → t1.kakaocdn.net 사용, 실패 시 구 주소로 대체
+  var DAUM_POSTCODE_URLS = [
+    'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
+    'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+  ];
+  var daumPostcodePromise = null;
+  var postcodeReady = false;
+  var postcodeEmbedBuilt = false;
+  var directAddressMode = false;
   var els = {};
   var PRODUCT_PHOTOS = {
     kkangul: { pos: '50% 50%', caption: '껍질 깐 생굴' },
@@ -1412,7 +1464,10 @@ const CONFIG = {
     els.sameRecipient = $('#sameRecipient');
     els.recipientName = $('#recipientName');
     els.recipientPhone = $('#recipientPhone');
+    els.addressZip = $('#addressZip');
     els.addressMain = $('#addressMain');
+    els.addressSearchBtn = $('#addressSearchBtn');
+    els.addressHint = $('#addressHint');
     els.addressDetail = $('#addressDetail');
     els.pickupDate = $('#pickupDate');
     els.pickupDateNote = $('#pickupDateNote');
@@ -1435,6 +1490,10 @@ const CONFIG = {
     els.noticeBar = $('#noticeBar');
     els.formNoticeLine = $('#formNoticeLine');
     els.toast = $('#toast');
+    els.postcodeBackdrop = $('#postcodeBackdrop');
+    els.postcodeModal = $('#postcodeModal');
+    els.postcodeEmbed = $('#postcodeEmbed');
+    els.postcodeCloseBtn = $('#postcodeCloseBtn');
     els.orderBackdrop = $('#orderBackdrop');
     els.orderModal = $('#orderModal');
     els.modalOrderNo = $('#modalOrderNo');
@@ -2079,6 +2138,134 @@ const CONFIG = {
     toast('문자 앱을 열었어요. 안 열리면 주문서를 복사해 보내 주세요.');
   }
 
+  /* ---------- 주소 검색 (카카오/Daum 우편번호 · embed 레이어) ---------- */
+  function loadDaumPostcodeScript(url, timeoutMs) {
+    return new Promise(function (resolve) {
+      var old = document.querySelector('script[data-daum-postcode]');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var script = document.createElement('script');
+      var settled = false;
+      var timer = setTimeout(function () { finish(false); }, timeoutMs);
+      function finish(ok) { if (settled) return; settled = true; clearTimeout(timer); resolve(!!ok); }
+      script.src = url;
+      script.async = true;
+      script.setAttribute('data-daum-postcode', '');
+      script.onload = function () { finish(!!(window.daum && window.daum.Postcode)); };
+      script.onerror = function () { finish(false); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function ensureDaumPostcode() {
+    if (window.daum && window.daum.Postcode) { postcodeReady = true; return Promise.resolve(true); }
+    if (daumPostcodePromise) return daumPostcodePromise;
+    var chain = Promise.resolve(false);
+    DAUM_POSTCODE_URLS.forEach(function (url, idx) {
+      chain = chain.then(function (ok) {
+        if (ok) return true;
+        return loadDaumPostcodeScript(url, idx === 0 ? 6000 : 5000);
+      });
+    });
+    daumPostcodePromise = chain.then(function (ok) {
+      postcodeReady = !!ok;
+      if (!ok) daumPostcodePromise = null; // 나중에 다시 시도할 수 있게
+      return !!ok;
+    });
+    return daumPostcodePromise;
+  }
+
+  function setAddressManualMode(on) {
+    directAddressMode = !!on;
+    if (els.addressMain) {
+      els.addressMain.readOnly = !directAddressMode;
+      els.addressMain.setAttribute('placeholder', directAddressMode ? '도로명 주소를 직접 입력해 주세요' : '주소 검색으로 자동 입력돼요');
+    }
+    if (els.addressHint) {
+      els.addressHint.textContent = directAddressMode
+        ? '주소 검색을 불러오지 못했어요. 기본 주소를 직접 입력하거나 [주소 검색]을 다시 눌러 주세요.'
+        : '[주소 검색]을 누르면 우편번호와 기본 주소를 한 번에 찾아드려요. 상세 주소는 아래에 적어 주세요.';
+    }
+  }
+
+  function openPostcodeSearch() {
+    ensureDaumPostcode().then(function (ok) {
+      if (!ok) {
+        setAddressManualMode(true);
+        toast('주소 검색을 불러오지 못했어요. 기본 주소를 직접 입력해 주세요.');
+        try { els.addressMain.focus(); } catch (err) {}
+        return;
+      }
+      if (directAddressMode) setAddressManualMode(false);
+      openPostcodeModal();
+    });
+  }
+
+  function openPostcodeModal() {
+    openModal(els.postcodeBackdrop, els.postcodeModal);
+    buildPostcodeEmbed();
+  }
+
+  function buildPostcodeEmbed() {
+    if (postcodeEmbedBuilt) return;
+    if (!(window.daum && window.daum.Postcode)) return;
+    postcodeEmbedBuilt = true;
+    els.postcodeEmbed.innerHTML = '';
+    try {
+      var service = new window.daum.Postcode({
+        oncomplete: handlePostcodeComplete,
+        width: '100%',
+        height: '100%',
+        maxSuggestItems: 5
+      });
+      // 닫기는 이 페이지의 레이어(#postcodeBackdrop)가 직접 처리 — 카카오 쪽 자동 닫힘(removeChild)과 겹쳐 오류가 나지 않도록 끔
+      service.embed(els.postcodeEmbed, { autoClose: false });
+    } catch (err) {
+      postcodeEmbedBuilt = false;
+      toast('주소 검색을 열지 못했어요. 기본 주소를 직접 입력해 주세요.');
+      setAddressManualMode(true);
+      closePostcodeModal();
+    }
+  }
+
+  function resetPostcodeEmbed() {
+    if (els.postcodeEmbed) els.postcodeEmbed.innerHTML = '';
+    postcodeEmbedBuilt = false;
+  }
+
+  function closePostcodeModal() {
+    if (!els.postcodeBackdrop || els.postcodeBackdrop.hidden) return;
+    closeModal(els.postcodeBackdrop);
+  }
+
+  function composePostcodeAddress(data) {
+    var road = String(data.roadAddress || '').trim();
+    var jibun = String(data.jibunAddress || '').trim();
+    var base = road || jibun;
+    if (!base) return '';
+    var extra = [];
+    var bname = String(data.bname || '').trim();
+    if (road && bname && /(동|로|가)$/.test(bname)) extra.push(bname);
+    var building = String(data.buildingName || '').trim();
+    if (building && extra.indexOf(building) === -1) extra.push(building);
+    if (extra.length) base += ' (' + extra.join(', ') + ')';
+    return base;
+  }
+
+  function handlePostcodeComplete(data) {
+    if (!data) return;
+    var zip = String(data.zonecode || '').replace(/\D/g, '').slice(0, 5);
+    var addr = composePostcodeAddress(data).slice(0, 120);
+    if (!addr) return;
+    if (els.addressZip) els.addressZip.value = zip;
+    els.addressMain.value = addr;
+    clearFieldError(els.addressMain);
+    resetPostcodeEmbed();
+    closeModal(els.postcodeBackdrop);
+    setTimeout(function () {
+      try { els.addressDetail.focus(); } catch (err) {}
+    }, 60);
+  }
+
   /* ---------- 토스트 ---------- */
   function toast(message) {
     if (!els.toast) return;
@@ -2161,6 +2348,7 @@ const CONFIG = {
       if (!isValidPhone(recPhone)) invalid(els.recipientPhone, '받는 분 휴대폰 번호를 정확히 입력해 주세요.');
     }
 
+    var addrZip = els.addressZip ? els.addressZip.value.replace(/\D/g, '').slice(0, 5) : '';
     var addrMain = els.addressMain.value.trim();
     if (!addrMain) invalid(els.addressMain, '기본 주소를 입력해 주세요.');
 
@@ -2187,7 +2375,7 @@ const CONFIG = {
       return;
     }
 
-    var address = addrMain + (els.addressDetail.value.trim() ? ' ' + els.addressDetail.value.trim() : '');
+    var address = (addrZip ? '(' + addrZip + ') ' : '') + addrMain + (els.addressDetail.value.trim() ? ' ' + els.addressDetail.value.trim() : '');
     var order = {
       orderNo: orderNo,
       ordererName: ordererName,
@@ -2255,6 +2443,7 @@ const CONFIG = {
   function resetOrder() {
     settings.products.forEach(function (p) { quantities[p.id] = 0; });
     els.orderForm.reset();
+    resetPostcodeEmbed();
     orderNo = makeOrderNo();
     els.orderNoText.textContent = orderNo;
     sheetAttempt = { key: '', promise: null };
@@ -2522,6 +2711,24 @@ const CONFIG = {
     });
     els.recipientName.addEventListener('input', function () { clearFieldError(els.recipientName); });
     els.addressMain.addEventListener('input', function () { clearFieldError(els.addressMain); });
+    els.addressZip.addEventListener('input', function () {
+      var digits = els.addressZip.value.replace(/\D/g, '').slice(0, 5);
+      if (els.addressZip.value !== digits) els.addressZip.value = digits;
+    });
+    els.addressMain.addEventListener('click', function () {
+      if (els.addressMain.readOnly) openPostcodeSearch();
+    });
+    els.addressMain.addEventListener('keydown', function (e) {
+      if (els.addressMain.readOnly && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openPostcodeSearch();
+      }
+    });
+    els.addressSearchBtn.addEventListener('click', openPostcodeSearch);
+    els.postcodeCloseBtn.addEventListener('click', closePostcodeModal);
+    els.postcodeBackdrop.addEventListener('mousedown', function (e) {
+      if (e.target === els.postcodeBackdrop) closePostcodeModal();
+    });
     els.sameRecipient.addEventListener('change', function () { syncRecipient(false); });
     els.sameDepositor.addEventListener('change', function () {
       syncDepositor(false);
@@ -2656,6 +2863,13 @@ const CONFIG = {
     syncDepositor(true);
     syncChips();
     loadRemoteIntoPage(false, false);
+    // 카카오(Daum) 우편번호 스크립트를 미리 불러 둔다 — 실패(오프라인·차단)하면 기본 주소 직접 입력 모드로 자동 전환
+    ensureDaumPostcode().then(function (ok) {
+      if (!ok) {
+        setAddressManualMode(true);
+        toast('주소 검색을 불러오지 못했어요. 기본 주소를 직접 입력해 주세요.');
+      }
+    });
     if (location.hash === '#admin') openAdminModal();
   }
 
