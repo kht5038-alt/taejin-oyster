@@ -1,2 +1,7 @@
-# taejin-oyster
-oyster order
+# 태진수산 굴 직접주문
+
+태진수산 굴 직접주문 홈페이지입니다. GitHub Pages로 정적 배포됩니다.
+
+- 주소: https://kht5038-alt.github.io/taejin-oyster/
+- 파일: `index.html` (외부 라이브러리·폰트·이미지 없이 단독 실행되는 한 파일)
+- 주문 방식: 무통장 입금(계좌이체), 주문서를 문자·카카오톡으로 전송
