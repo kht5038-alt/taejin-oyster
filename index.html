@@ -143,7 +143,9 @@ section[id],#top{scroll-margin-top:84px}
 .product-name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
 .product-name{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
 .product-alt{font-size:13px;font-weight:600;color:var(--slate-400)}
-.product-kind{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--slate-500)}
+.product-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:4px}
+.product-kind{display:block;font-size:12.5px;font-weight:600;color:var(--slate-500)}
+.product-min{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:0;color:#8A5A00;background:#FFF4E5;border:1px solid #FFE0B2;white-space:nowrap}
 .product-tag{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:0;color:var(--mint-600);background:var(--mint-50);border:1px solid var(--mint-100)}
 .product-tag.is-soldout{color:#5C6E80;background:#EEF1F5;border-color:#E1E7ED}
 .product-desc{font-size:14px;line-height:1.65;color:var(--slate-600);flex:1}
@@ -170,6 +172,17 @@ section[id],#top{scroll-margin-top:84px}
 .product-notes{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;max-width:860px}
 .product-notes p{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--slate-500);line-height:1.55}
 .product-notes .icon{width:15px;height:15px;margin-top:2px;color:var(--slate-400)}
+.pack-box{border:1px solid var(--line-soft);background:#FAFCFD;border-radius:14px;padding:12px 12px 11px}
+.pack-title{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em;margin-bottom:7px}
+.pack-input{height:46px;font-size:15px}
+.pack-sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pack-chip{height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:800;color:var(--slate-700);cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .15s,color .15s,background .15s}
+.pack-chip:hover{border-color:var(--mint-500);color:var(--mint-600);background:var(--mint-50)}
+.pack-preview{margin-top:9px;font-size:12.5px;font-weight:700;color:#0B5B52;line-height:1.55;font-variant-numeric:tabular-nums}
+.pack-preview b{color:var(--ink);font-weight:800}
+.pack-preview.is-err{color:var(--danger);background:var(--danger-bg);padding:8px 10px;border-radius:10px;font-weight:700}
+.pack-note{margin-top:9px;font-size:12px;font-weight:600;color:var(--slate-500);line-height:1.55}
+.product-min-warn{padding:9px 11px;border-radius:11px;background:var(--danger-bg);color:var(--danger);font-size:12.5px;font-weight:700;line-height:1.5}
 
 /* ---------- 주문 섹션 ---------- */
 .order{background:linear-gradient(180deg,var(--bg) 0%,#EEF4F8 100%)}
@@ -246,8 +259,16 @@ textarea.control{height:auto;min-height:92px;padding:12px 14px;line-height:1.6;r
 .summary-item-name{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
 .summary-item-sub{margin-top:2px;font-size:12px;color:var(--slate-500);font-variant-numeric:tabular-nums}
 .summary-item-price{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.5}
+.summary-item-pack{margin-top:2px;font-size:11.5px;font-weight:700;color:#0B5B52;line-height:1.5;font-variant-numeric:tabular-nums}
+.summary-item-pack.is-split{color:var(--mint-600)}
+.summary-item-pack.is-error{color:var(--danger)}
+.summary-warn{padding:10px 12px;border-radius:12px;background:var(--danger-bg);color:var(--danger);font-size:12.5px;font-weight:700;line-height:1.55}
 .summary-empty{padding:18px 14px;border:1.5px dashed var(--line);border-radius:14px;background:#FAFCFD;text-align:center;font-size:13px;color:var(--slate-500);line-height:1.7;margin-bottom:6px}
 .summary-empty a{display:inline-block;margin-top:2px;color:var(--mint-600);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.summary-dep{display:flex;align-items:center;gap:7px 8px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);font-size:13px;line-height:1.45}
+.summary-dep-label{font-size:11.5px;font-weight:800;color:var(--slate-500);letter-spacing:.02em}
+.summary-dep strong{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.dep-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap;color:#8A5A00;background:#FFF4E5;border:1px solid #FFE0B2}
 .summary-totals{border-top:1px solid var(--line-soft);margin-top:4px;padding-top:12px}
 .summary-totals > div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0}
 .summary-totals dt{font-size:13px;color:var(--slate-600);font-weight:600}
@@ -344,6 +365,10 @@ body.modal-open .mobile-bar{display:none !important}
 .modal-pay strong{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .modal-pay-account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
 .modal-pay-hint{margin-top:8px;font-size:12px;color:var(--mint-600);font-weight:600;line-height:1.55}
+.modal-dep-note{margin-top:10px;padding:11px 14px;border-radius:12px;background:#FFF4E5;border:1px solid #FFE0B2;color:#7A4E00;font-size:13px;font-weight:700;line-height:1.55;word-break:break-word}
+.modal-dep-note b{color:var(--ink);font-weight:800}
+.label-extra{font-weight:600;color:var(--slate-500);font-size:12px;letter-spacing:-.01em}
+.control.is-synced{background:var(--mint-50);border-color:var(--mint-100);color:var(--ink);cursor:text}
 .modal-actions{display:grid;gap:10px;margin-top:16px}
 .modal-hint{margin:12px 0 14px;font-size:12px;color:var(--slate-500);line-height:1.55;text-align:center}
 .modal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line-soft)}
@@ -368,6 +393,10 @@ body.modal-open{overflow:hidden}
 .adm-product-grid .field > label{font-size:12px}
 .adm-product-grid .control{height:44px;font-size:15px;padding:0 11px}
 .adm-product .field-hint{margin-top:8px}
+.adm-pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.adm-pack-grid .field > label{font-size:12px}
+.adm-pack-grid .control{height:44px;font-size:15px;padding:0 11px}
+.adm-pack-grid .field-hint{margin-top:5px;font-size:11.5px}
 .admin-section .field > label{font-size:12.5px}
 .admin-section .control{height:44px;font-size:15px;padding:0 12px}
 .admin-section .field-grid{gap:11px}
@@ -473,6 +502,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 }
 @media (max-width:360px){
   .container{padding:0 14px}
+  .adm-pack-grid{grid-template-columns:1fr}
   .mobile-bar-info strong{font-size:16.5px}
   .mobile-bar-btn{padding:0 12px;font-size:13px}
 }
@@ -752,15 +782,16 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
               <div class="form-card-title-wrap">
                 <span class="step-no" aria-hidden="true">04</span>
                 <div>
-                  <h3 class="form-card-title">입금자 정보</h3>
-                  <p class="form-card-sub">입금자명이 다르면 확인이 늦어질 수 있어요.</p>
+                  <h3 class="form-card-title">입금자명</h3>
+                  <p class="form-card-sub">주문자와 다른 분이 입금하시면 입금자명을 바꿔 주세요.</p>
                 </div>
               </div>
               <label class="same-check" for="sameDepositor"><input type="checkbox" id="sameDepositor" checked>주문자와 동일</label>
             </div>
             <div class="field">
-              <label for="depositorName">입금자명 <span class="req" aria-label="필수">*</span></label>
-              <input class="control" type="text" id="depositorName" name="depositorName" autocomplete="off" placeholder="주문자 성함과 동일" maxlength="30" disabled>
+              <label for="depositorName">입금자명 <span class="label-extra">(주문자와 다르면 직접 입력)</span> <span class="req" aria-label="필수">*</span></label>
+              <input class="control is-synced" type="text" id="depositorName" name="depositorName" autocomplete="off" placeholder="주문자 성함과 동일" maxlength="30" readonly>
+              <p class="field-hint" id="depositorHint">지금은 주문자 성함 그대로 입금하는 걸로 적혀 있어요. 다른 분이 입금하면 이 칸을 눌러 바로 바꿀 수 있어요.</p>
               <p class="field-error" role="alert"></p>
             </div>
           </div>
@@ -807,6 +838,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
             </div>
             <div class="summary-items" id="summaryItems" aria-live="polite"></div>
             <div class="summary-empty" id="summaryEmpty">아직 선택한 상품이 없어요.<br><a href="#products">상품 고르러 가기</a></div>
+            <p class="summary-warn" id="summaryWarn" role="alert" hidden></p>
             <dl class="summary-totals">
               <div><dt>상품 합계</dt><dd id="sumSubtotal">0원</dd></div>
               <div><dt>택배비</dt><dd id="sumShipping">—</dd></div>
@@ -823,6 +855,11 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
               </div>
               <p class="bank-holder">예금주 <b data-bind="accountHolder">김용우</b></p>
               <button type="button" class="btn btn-outline btn-sm btn-block copy-account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg>계좌번호 복사</button>
+            </div>
+            <div class="summary-dep" aria-live="polite">
+              <span class="summary-dep-label">입금자명</span>
+              <strong id="summaryDepName">주문자 성함과 동일</strong>
+              <span class="dep-badge" id="summaryDepBadge" hidden>주문자와 다름</span>
             </div>
             <button type="submit" form="orderForm" class="btn btn-primary btn-lg btn-block summary-submit" id="summarySubmitBtn">주문서 완성하기 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
             <p class="summary-foot">주문서를 완성하면 복사·문자 전송 버튼이 나와요.<br>주문 수수료 0원 · 계좌이체만 받습니다.</p>
@@ -967,6 +1004,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
       </div>
     </div>
     <p class="modal-pay-hint" id="modalPayHint" hidden>싯가 상품이 포함되어 있어요. 입금 전에 안내드리는 금액을 꼭 확인해 주세요.</p>
+    <p class="modal-dep-note" id="modalDepNote" hidden></p>
     <div class="modal-actions">
       <button type="button" class="btn btn-primary btn-lg btn-block" id="modalCopyBtn" data-autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg>주문서 복사하기</button>
       <button type="button" class="btn btn-mint btn-lg btn-block" id="modalSmsBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sms"></use></svg>문자(SMS)로 바로 보내기</button>
@@ -1018,7 +1056,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         </fieldset>
 
         <fieldset class="admin-section">
-          <legend>상품 · 오늘의 시세(싯가)</legend>
+          <legend>상품 · 오늘의 시세(싯가) · 최소주문 · 소분 포장</legend>
           <div id="admProducts" class="adm-products"></div>
         </fieldset>
 
@@ -1110,15 +1148,19 @@ const CONFIG = {
   /* 5) 상품 — 깐굴 · 깍굴 2종
         · price = 오늘의 시세(싯가). 0으로 두면 고객 화면에 '싯가 문의'로 표시
         · soldOut: true → 품절 표시, 주문 불가
+        · minQty: 최소 주문 수량(kg). 2 이상이면 그 수량 이상부터 주문 가능 (예: 3 → '최소 3kg 이상'), 0 또는 1이면 최소 주문 제한 없음
+        · splitUnitKg: 소분 포장 기능 사용 여부 겸 추천 단위(kg). 1 이상이면 '포장 나누기' 입력칸·추천 조합이 보이고(예: 2), 0이면 숨김
         · id 값('kkangul', 'kkakgul')은 그대로 두세요. */
   products: [
     {
       id: 'kkangul', name: '깐굴', subName: '', unit: '1kg', price: 18000, soldOut: false,
+      minQty: 3, splitUnitKg: 2,
       kind: '손질 생굴', icon: 'oyster', tone: 'mint',
       desc: '양식장에서 손질해 껍질을 깐 생굴이에요. 회·굴밥·부침개 등에 바로 쓰기 좋아요.'
     },
     {
       id: 'kkakgul', name: '깍굴', subName: '각굴', unit: '5kg', price: 25000, soldOut: false,
+      minQty: 0, splitUnitKg: 0,
       kind: '통각굴 · 껍질째', icon: 'shell', tone: 'slate',
       desc: '껍질째 보내드리는 통각굴이에요. 집에서 직접 까서 드시기 좋아요.'
     }
@@ -1151,6 +1193,7 @@ const CONFIG = {
 
   var settings = null;
   var quantities = {};
+  var packCustom = {};
   var orderNo = '';
   var currentOrder = null;
   var sheetAttempt = { key: '', promise: null };
@@ -1222,6 +1265,8 @@ const CONFIG = {
     if (typeof inc.unit === 'string' && inc.unit.trim()) out.unit = inc.unit.trim().slice(0, 10);
     if (inc.price != null) out.price = toNonNegInt(inc.price, out.price);
     if (inc.soldOut != null) out.soldOut = (inc.soldOut === true || inc.soldOut === 1 || inc.soldOut === 'Y' || inc.soldOut === 'y' || inc.soldOut === '품절');
+    if (inc.minQty != null) out.minQty = Math.min(MAX_QTY, toNonNegInt(inc.minQty, out.minQty || 0));
+    if (inc.splitUnitKg != null) out.splitUnitKg = Math.min(MAX_QTY, toNonNegInt(inc.splitUnitKg, out.splitUnitKg || 0));
     if (typeof inc.kind === 'string') out.kind = inc.kind.trim().slice(0, 30);
     if (typeof inc.desc === 'string') out.desc = inc.desc.trim().slice(0, 120);
     if (typeof inc.icon === 'string' && PRODUCT_ICONS[inc.icon]) out.icon = inc.icon;
@@ -1298,9 +1343,13 @@ const CONFIG = {
     els.requestChips = $('#requestChips');
     els.sameDepositor = $('#sameDepositor');
     els.depositorName = $('#depositorName');
+    els.depositorHint = $('#depositorHint');
     els.privacyAgree = $('#privacyAgree');
     els.summaryItems = $('#summaryItems');
     els.summaryEmpty = $('#summaryEmpty');
+    els.summaryWarn = $('#summaryWarn');
+    els.summaryDepName = $('#summaryDepName');
+    els.summaryDepBadge = $('#summaryDepBadge');
     els.sumSubtotal = $('#sumSubtotal');
     els.sumShipping = $('#sumShipping');
     els.sumTotal = $('#sumTotal');
@@ -1317,6 +1366,7 @@ const CONFIG = {
     els.modalTotal = $('#modalTotal');
     els.modalPayLabel = $('#modalPayLabel');
     els.modalPayHint = $('#modalPayHint');
+    els.modalDepNote = $('#modalDepNote');
     els.modalAccountText = $('#modalAccountText');
     els.modalCopyBtn = $('#modalCopyBtn');
     els.modalSmsBtn = $('#modalSmsBtn');
@@ -1425,15 +1475,120 @@ const CONFIG = {
     if (els.admPullBtn) els.admPullBtn.hidden = !(sheetUrl || jsonUrl);
   }
 
+  /* ---------- 최소 주문 · 포장 나누기 계산 ---------- */
+  function effMinQty(p) {
+    var m = toNonNegInt(p.minQty, 0);
+    return m >= 2 ? Math.min(m, MAX_QTY) : 0;
+  }
+  function effSplitUnit(p) {
+    var u = toNonNegInt(p.splitUnitKg, 0);
+    return u >= 1 ? Math.min(u, MAX_QTY) : 0;
+  }
+  function splitPartsFor(qty, unit) {
+    var parts = [], left = qty;
+    while (left > 0) { var take = Math.min(unit, left); parts.push(take); left -= take; }
+    return parts;
+  }
+  function partsText(parts, spaced) {
+    return parts.map(function (n) { return n + 'kg'; }).join(spaced ? ' + ' : '+');
+  }
+  function parsePackInput(str) {
+    var tokens = String(str == null ? '' : str).match(/\d+(?:\.\d+)?/g);
+    if (!tokens) return [];
+    return tokens.map(function (t) { return Math.round(Number(t)); });
+  }
+  function sumParts(parts) {
+    return parts.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function packResult(p, qty) {
+    var unit = effSplitUnit(p);
+    var raw = String(packCustom[p.id] || '').trim();
+    var oneBag = qty + 'kg 한 봉투 (1봉)';
+    if (qty <= 0) return { ok: true, parts: [qty], isSplit: false, label: oneBag, error: '', empty: true };
+    if (!unit || !raw) return { ok: true, parts: [qty], isSplit: false, label: oneBag, error: '', empty: true };
+    var parts = parsePackInput(raw);
+    if (!parts.length) return { ok: false, parts: [], isSplit: false, label: '', error: '숫자로 적어 주세요. 예) 2+3' };
+    var sum = sumParts(parts);
+    if (parts.some(function (n) { return !(n > 0); })) return { ok: false, parts: parts, isSplit: false, label: '', error: '0kg은 넣을 수 없어요. 1kg 이상으로 적어 주세요.' };
+    if (parts.length > 30) return { ok: false, parts: parts, isSplit: false, label: '', error: '봉지는 30개까지 나눌 수 있어요.' };
+    if (sum !== qty) {
+      var diff = qty - sum;
+      var msg = diff > 0
+        ? '합계가 ' + sum + 'kg이에요 (' + diff + 'kg 더 입력해 주세요)'
+        : '합계가 ' + sum + 'kg이에요 (' + (-diff) + 'kg 초과했어요)';
+      return { ok: false, parts: parts, isSplit: false, label: '', error: msg };
+    }
+    if (parts.length === 1) return { ok: true, parts: parts, isSplit: false, label: oneBag, error: '' };
+    return { ok: true, parts: parts, isSplit: true, label: partsText(parts, false) + ' (총 ' + parts.length + '봉)', error: '' };
+  }
+  function splitSuggestions(qty, unit) {
+    var out = [], seen = {};
+    function add(arr) {
+      if (!arr || !arr.length) return;
+      if (sumParts(arr) !== qty) return;
+      if (arr.some(function (n) { return !(n > 0); })) return;
+      var key = arr.slice().sort(function (a, b) { return a - b; }).join(',');
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(arr.join('+'));
+    }
+    if (qty >= 2) {
+      add([Math.floor(qty / 2), qty - Math.floor(qty / 2)]);
+      if (unit && unit < qty) add(splitPartsFor(qty, unit));
+      add([1, qty - 1]);
+      if (qty >= 3) add([1, 1, qty - 2]);
+    }
+    return out.slice(0, 2);
+  }
+  function packMsgHtml(res) {
+    if (!res.ok) return esc(res.error);
+    if (!res.isSplit) return '✓ 포장 구성: <b>' + esc(res.parts[0] + 'kg 한 봉투 (1봉)') + '</b>';
+    return '✓ 포장 구성: <b>' + esc(partsText(res.parts, true)) + '</b> (총 ' + res.parts.length + '봉)';
+  }
+  function packZoneHtml(p, q) {
+    if (q <= 0) return '';
+    var unit = effSplitUnit(p);
+    var minQ = effMinQty(p);
+    var html = '';
+    if (minQ && q < minQ) {
+      html += '<p class="product-min-warn" role="alert">' + esc(p.name) + '은(는) 최소 ' + minQ + 'kg 이상부터 주문할 수 있어요. (지금 ' + q + 'kg)</p>';
+    }
+    if (!unit) return html;
+    var res = packResult(p, q);
+    var customVal = packCustom[p.id] || '';
+    var sug = splitSuggestions(q, unit);
+    var chips = '<button type="button" class="pack-chip" data-pack-suggest="' + esc(p.id) + '" data-pack-value="' + q + '">한 번에 ' + q + 'kg</button>' +
+      sug.map(function (v) { return '<button type="button" class="pack-chip" data-pack-suggest="' + esc(p.id) + '" data-pack-value="' + esc(v) + '">' + esc(v) + '</button>'; }).join('');
+    html += '<div class="pack-box">' +
+      '<label class="pack-title" for="pack-input-' + esc(p.id) + '">포장 나누기 <span class="optional">선택</span></label>' +
+      '<input class="control pack-input" id="pack-input-' + esc(p.id) + '" type="text" autocomplete="off" maxlength="40" placeholder="예) 2+3 (비워 두면 1봉)" value="' + esc(customVal) + '" data-pack-input="' + esc(p.id) + '">' +
+      '<div class="pack-sugs" role="group" aria-label="포장 추천">' + chips + '</div>' +
+      '<p class="pack-preview ' + (res.ok ? 'is-ok' : 'is-err') + '" data-pack-msg="' + esc(p.id) + '" aria-live="polite">' + packMsgHtml(res) + '</p>' +
+      '</div>';
+    return html;
+  }
+  function refreshPackMessage(id) {
+    var p = findProduct(id);
+    var card = findCard(id);
+    if (!p || !card) return;
+    var msg = card.querySelector('[data-pack-msg]');
+    if (!msg) return;
+    var res = packResult(p, quantities[id] || 0);
+    msg.className = 'pack-preview ' + (res.ok ? 'is-ok' : 'is-err');
+    msg.innerHTML = packMsgHtml(res);
+  }
+
   function renderProductCards() {
     settings.products.forEach(function (p) {
       if (typeof quantities[p.id] !== 'number') quantities[p.id] = 0;
       if (p.soldOut) quantities[p.id] = 0;
+      if (typeof packCustom[p.id] !== 'string') packCustom[p.id] = '';
     });
     var html = settings.products.map(function (p) {
       var soldOut = !!p.soldOut;
       var pending = !(p.price > 0);
       var q = quantities[p.id] || 0;
+      var minQ = effMinQty(p);
       var tag = soldOut
         ? '<span class="product-tag is-soldout">품절</span>'
         : '<span class="product-tag">오늘의 시세</span>';
@@ -1450,7 +1605,10 @@ const CONFIG = {
               '<div class="product-name-row">' +
                 '<h3 class="product-name">' + esc(p.name) + '</h3>' + alt +
               '</div>' +
-              '<span class="product-kind">' + esc(p.kind || '') + '</span>' +
+              '<div class="product-meta">' +
+                '<span class="product-kind">' + esc(p.kind || '') + '</span>' +
+                (minQ ? '<span class="product-min">최소 ' + minQ + 'kg 이상</span>' : '') +
+              '</div>' +
             '</div>' +
             tag +
           '</div>' +
@@ -1468,6 +1626,7 @@ const CONFIG = {
               '<button type="button" class="step-btn plus" data-act="plus" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 수량 더하기"' + (soldOut || q >= MAX_QTY ? ' disabled' : '') + '><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg></button>' +
             '</div>' +
           '</div>' +
+          '<div class="pack-zone" data-pack="' + esc(p.id) + '">' + packZoneHtml(p, q) + '</div>' +
         '</article>';
     }).join('');
     els.productGrid.innerHTML = html;
@@ -1497,12 +1656,16 @@ const CONFIG = {
     if (minus) minus.disabled = q <= 0;
     if (plus) plus.disabled = !!p.soldOut || q >= MAX_QTY;
     card.classList.toggle('is-selected', q > 0 && !p.soldOut);
+    var zone = card.querySelector('[data-pack]');
+    if (zone) zone.innerHTML = packZoneHtml(p, q);
   }
 
   function getQuote() {
     var lines = [];
     var subtotal = 0;
     var hasPending = false;
+    var minIssue = null;
+    var packIssue = null;
     settings.products.forEach(function (p) {
       var q = quantities[p.id] || 0;
       if (q > 0 && !p.soldOut) {
@@ -1510,13 +1673,18 @@ const CONFIG = {
         if (pending) hasPending = true;
         var lineTotal = pending ? 0 : p.price * q;
         subtotal += lineTotal;
-        lines.push({ product: p, qty: q, pending: pending, lineTotal: lineTotal });
+        var minQ = effMinQty(p);
+        var belowMin = minQ > 0 && q < minQ;
+        if (belowMin && !minIssue) minIssue = { product: p, qty: q, minQty: minQ };
+        var pack = packResult(p, q);
+        if (!pack.ok && !packIssue) packIssue = { product: p, qty: q, error: pack.error };
+        lines.push({ product: p, qty: q, pending: pending, lineTotal: lineTotal, minQty: minQ, belowMin: belowMin, pack: pack });
       }
     });
     var hasItems = lines.length > 0;
     var shipping = hasItems ? settings.shipFee : 0;
     var total = hasPending ? null : subtotal + shipping;
-    return { lines: lines, subtotal: subtotal, hasItems: hasItems, hasPending: hasPending, shipping: shipping, total: total };
+    return { lines: lines, subtotal: subtotal, hasItems: hasItems, hasPending: hasPending, shipping: shipping, total: total, minIssue: minIssue, packIssue: packIssue };
   }
 
   function updateSummary() {
@@ -1525,10 +1693,14 @@ const CONFIG = {
       els.summaryEmpty.hidden = true;
       els.summaryItems.innerHTML = q.lines.map(function (l) {
         var unit = l.product.unit ? ' (' + esc(l.product.unit) + ')' : '';
+        var packHtml = l.pack.ok
+          ? '<p class="summary-item-pack' + (l.pack.isSplit ? ' is-split' : '') + '">포장: ' + esc(l.pack.label) + '</p>'
+          : '<p class="summary-item-pack is-error">포장: 직접 나누기 — ' + esc(l.pack.error) + '</p>';
         return '<div class="summary-item">' +
           '<div class="summary-item-info">' +
             '<p class="summary-item-name">' + esc(l.product.name) + unit + '</p>' +
             '<p class="summary-item-sub">' + (l.pending ? '싯가 문의' : won(l.product.price)) + ' × ' + l.qty + '</p>' +
+            packHtml +
           '</div>' +
           '<div class="summary-item-price">' + (l.pending ? '싯가 문의' : won(l.lineTotal)) + '</div>' +
         '</div>';
@@ -1536,6 +1708,18 @@ const CONFIG = {
     } else {
       els.summaryEmpty.hidden = false;
       els.summaryItems.innerHTML = '';
+    }
+    if (els.summaryWarn) {
+      if (q.minIssue) {
+        els.summaryWarn.hidden = false;
+        els.summaryWarn.textContent = q.minIssue.product.name + '은(는) 최소 ' + q.minIssue.minQty + 'kg 이상부터 주문할 수 있어요. 지금 ' + q.minIssue.qty + 'kg — 수량을 늘리거나 0으로 비워 주세요.';
+      } else if (q.packIssue) {
+        els.summaryWarn.hidden = false;
+        els.summaryWarn.textContent = q.packIssue.product.name + ' 포장: ' + q.packIssue.error + ' — 주문서를 완성할 수 없어요.';
+      } else {
+        els.summaryWarn.hidden = true;
+        els.summaryWarn.textContent = '';
+      }
     }
 
     if (!q.hasItems) {
@@ -1650,6 +1834,20 @@ const CONFIG = {
     clearFieldError(els.recipientName);
     clearFieldError(els.recipientPhone);
   }
+  function updateDepositorHint() {
+    if (!els.depositorHint) return;
+    els.depositorHint.textContent = els.sameDepositor.checked
+      ? '지금은 주문자 성함 그대로 입금하는 걸로 적혀 있어요. 다른 분이 입금하면 이 칸을 눌러 바로 바꿀 수 있어요.'
+      : '주문자와 다른 이름으로 입금하실 때 적어 주세요. 통장 입금 내역에는 이 이름으로 찍혀요.';
+  }
+  function updateDepositorDisplay() {
+    if (!els.summaryDepName) return;
+    var same = els.sameDepositor.checked;
+    var orderer = els.ordererName.value.trim();
+    var dep = same ? orderer : els.depositorName.value.trim();
+    els.summaryDepName.textContent = dep || (same ? '주문자 성함과 동일' : '입금자명 입력 필요');
+    if (els.summaryDepBadge) els.summaryDepBadge.hidden = same || !dep;
+  }
   function syncDepositor(force) {
     var same = els.sameDepositor.checked;
     if (same) {
@@ -1658,8 +1856,11 @@ const CONFIG = {
       if (els.depositorName.value === els.ordererName.value) els.depositorName.value = '';
     }
     wasSameDepositor = same;
-    els.depositorName.disabled = same;
+    els.depositorName.readOnly = same;
+    els.depositorName.classList.toggle('is-synced', same);
     clearFieldError(els.depositorName);
+    updateDepositorHint();
+    updateDepositorDisplay();
   }
 
   /* ---------- 요청사항 칩 ---------- */
@@ -1692,7 +1893,7 @@ const CONFIG = {
     lines.push('■ 주문 상품');
     q.lines.forEach(function (l) {
       var unit = l.product.unit ? ' (' + l.product.unit + ')' : '';
-      lines.push('· ' + l.product.name + unit + ' × ' + l.qty + ' = ' + (l.pending ? '싯가 문의' : won(l.lineTotal)));
+      lines.push('· ' + l.product.name + unit + ' × ' + l.qty + ' = ' + (l.pending ? '싯가 문의' : won(l.lineTotal)) + (l.pack.ok ? ' — 포장: ' + l.pack.label : ''));
     });
     lines.push('');
     if (q.hasPending) {
@@ -1711,7 +1912,7 @@ const CONFIG = {
     lines.push('주소: ' + o.address);
     lines.push('희망 수령일: ' + formatDateShort(o.pickupDate));
     lines.push('요청사항: ' + (o.requestText || '없음'));
-    lines.push('입금자명: ' + o.depositor);
+    lines.push('입금자명: ' + o.depositor + (o.depositorDiff ? ' (주문자와 다름)' : ''));
     lines.push('');
     lines.push('■ 입금 계좌');
     lines.push(settings.bank + ' ' + settings.account + ' (예금주: ' + settings.accountHolder + ')');
@@ -1724,7 +1925,7 @@ const CONFIG = {
     var q = order.quote;
     var itemsText = q.lines.map(function (l) {
       var unit = l.product.unit ? ' (' + l.product.unit + ')' : '';
-      return l.product.name + unit + ' × ' + l.qty + ' = ' + (l.pending ? '싯가 문의' : won(l.lineTotal));
+      return l.product.name + unit + ' × ' + l.qty + ' = ' + (l.pending ? '싯가 문의' : won(l.lineTotal)) + (l.pack.ok ? ' — 포장: ' + l.pack.label : '');
     }).join(' / ');
     return {
       type: 'order',
@@ -1738,7 +1939,8 @@ const CONFIG = {
       address: order.address,
       pickupDate: order.pickupDate,
       requestText: order.requestText,
-      depositor: order.depositor,
+      depositor: order.depositor + (order.depositorDiff ? ' (주문자와 다름)' : ''),
+      depositorDiff: !!order.depositorDiff,
       itemsText: itemsText,
       subtotal: q.subtotal,
       shipping: q.shipping,
@@ -1934,6 +2136,20 @@ const CONFIG = {
       scrollToEl(document.getElementById('products'));
       return;
     }
+    if (quote.minIssue) {
+      var mi = quote.minIssue;
+      toast(mi.product.name + '은(는) 최소 ' + mi.minQty + 'kg 이상부터 주문할 수 있어요.');
+      scrollToEl(findCard(mi.product.id) || document.getElementById('products'));
+      return;
+    }
+    if (quote.packIssue) {
+      var pi = quote.packIssue;
+      toast(pi.product.name + ' 포장: ' + pi.error);
+      scrollToEl(findCard(pi.product.id) || document.getElementById('products'));
+      var packInput = document.getElementById('pack-input-' + pi.product.id);
+      if (packInput) setTimeout(function () { try { packInput.focus(); } catch (err) {} }, 300);
+      return;
+    }
     var firstInvalid = null;
     function invalid(el, msg) {
       setFieldError(el, msg);
@@ -1990,6 +2206,7 @@ const CONFIG = {
       pickupDate: els.pickupDate.value,
       requestText: els.requestText.value.trim().slice(0, 300),
       depositor: depositor,
+      depositorDiff: depositor !== ordererName,
       quote: quote
     };
     order.text = buildOrderText(order);
@@ -2009,6 +2226,15 @@ const CONFIG = {
       els.modalPayLabel.textContent = '입금할 금액';
       els.modalTotal.textContent = won(order.quote.total);
       els.modalPayHint.hidden = true;
+    }
+    if (els.modalDepNote) {
+      if (order.depositorDiff) {
+        els.modalDepNote.hidden = false;
+        els.modalDepNote.innerHTML = '입금자명이 주문자와 달라요: <b>' + esc(order.depositor) + '</b> (주문자: ' + esc(order.ordererName) + ') — 통장 입금 내역에서 이 이름으로 확인해요.';
+      } else {
+        els.modalDepNote.hidden = true;
+        els.modalDepNote.textContent = '';
+      }
     }
 
     var url = (CONFIG.googleSheetWebhookUrl || '').trim();
@@ -2035,7 +2261,7 @@ const CONFIG = {
   }
 
   function resetOrder() {
-    settings.products.forEach(function (p) { quantities[p.id] = 0; });
+    settings.products.forEach(function (p) { quantities[p.id] = 0; packCustom[p.id] = ''; });
     els.orderForm.reset();
     orderNo = makeOrderNo();
     els.orderNoText.textContent = orderNo;
@@ -2098,6 +2324,10 @@ const CONFIG = {
           '<div class="field"><label>단위</label><input class="control" data-field="unit" type="text" maxlength="10" value="' + esc(p.unit) + '" placeholder="예) 1kg"></div>' +
           '<div class="field"><label>오늘의 가격 (원)</label><input class="control" data-field="price" type="number" min="0" step="100" inputmode="numeric" value="' + esc(p.price) + '"></div>' +
         '</div>' +
+        '<div class="adm-pack-grid">' +
+          '<div class="field"><label>최소 주문 수량 (kg)</label><input class="control" data-field="minQty" type="number" min="0" step="1" inputmode="numeric" value="' + esc(toNonNegInt(p.minQty, 0)) + '"><p class="field-hint">이 수량 이상부터 주문 · 0 또는 1 = 제한 없음</p></div>' +
+          '<div class="field"><label>소분 포장 단위 (kg)</label><input class="control" data-field="splitUnitKg" type="number" min="0" step="1" inputmode="numeric" value="' + esc(toNonNegInt(p.splitUnitKg, 0)) + '"><p class="field-hint">1 이상 = 포장 나누기 켜짐 · 0 = 숨김</p></div>' +
+        '</div>' +
         '<p class="field-hint">가격을 0으로 두면 고객 화면에 ‘싯가 문의’로 표시돼요.</p>' +
       '</div>';
     }).join('');
@@ -2152,15 +2382,25 @@ const CONFIG = {
       var unitEl = rows[r].querySelector('[data-field="unit"]');
       var priceEl = rows[r].querySelector('[data-field="price"]');
       var soldEl = rows[r].querySelector('[data-field="soldOut"]');
+      var minQtyEl = rows[r].querySelector('[data-field="minQty"]');
+      var splitEl = rows[r].querySelector('[data-field="splitUnitKg"]');
       var nameV = nameEl.value.trim().slice(0, 20);
       var unitV = unitEl.value.trim().slice(0, 10);
       var priceV = toNonNegInt(priceEl.value, NaN);
+      var minQtyV = toNonNegInt(minQtyEl.value, NaN);
+      var splitV = toNonNegInt(splitEl.value, NaN);
       if (!nameV) { bad = nameEl; badMsg = '상품명을 입력해 주세요.'; break; }
       if (!unitV) { bad = unitEl; badMsg = '단위를 입력해 주세요. (예: 1kg)'; break; }
       if (!isFinite(priceV)) { bad = priceEl; badMsg = '가격은 0 이상의 숫자로 입력해 주세요.'; break; }
+      if (!isFinite(minQtyV)) { bad = minQtyEl; badMsg = '최소 주문 수량은 0 이상의 숫자로 입력해 주세요.'; break; }
+      if (minQtyV > MAX_QTY) { bad = minQtyEl; badMsg = '최소 주문 수량은 ' + MAX_QTY + ' 이하로 입력해 주세요.'; break; }
+      if (!isFinite(splitV)) { bad = splitEl; badMsg = '소분 포장 단위는 0 이상의 숫자로 입력해 주세요.'; break; }
+      if (splitV > MAX_QTY) { bad = splitEl; badMsg = '소분 포장 단위는 ' + MAX_QTY + ' 이하로 입력해 주세요.'; break; }
       target.name = nameV;
       target.unit = unitV;
       target.price = priceV;
+      target.minQty = minQtyV;
+      target.splitUnitKg = splitV;
       target.soldOut = !!soldEl.checked;
     }
     if (bad) { adminError(badMsg, bad); return; }
@@ -2229,6 +2469,16 @@ const CONFIG = {
   /* ---------- 이벤트 연결 ---------- */
   function bindEvents() {
     els.productGrid.addEventListener('click', function (e) {
+      var sug = e.target.closest ? e.target.closest('[data-pack-suggest]') : null;
+      if (sug) {
+        var sid = sug.getAttribute('data-pack-suggest');
+        packCustom[sid] = sug.getAttribute('data-pack-value') || '';
+        updateProductCard(sid);
+        updateSummary();
+        var sInp = document.getElementById('pack-input-' + sid);
+        if (sInp) { try { sInp.focus(); } catch (err) {} }
+        return;
+      }
       var btn = e.target.closest ? e.target.closest('[data-act]') : null;
       if (!btn || btn.disabled) return;
       var id = btn.getAttribute('data-id');
@@ -2236,10 +2486,30 @@ const CONFIG = {
       if (!p || p.soldOut) return;
       var delta = btn.getAttribute('data-act') === 'plus' ? 1 : -1;
       var cur = quantities[id] || 0;
-      var next = Math.max(0, Math.min(MAX_QTY, cur + delta));
+      var minQ = effMinQty(p);
+      var floor = Math.max(1, minQ);
+      var next;
+      if (delta > 0) {
+        if (cur <= 0) next = floor;
+        else if (minQ && cur < minQ) next = minQ;
+        else next = Math.min(MAX_QTY, cur + 1);
+      } else {
+        next = cur <= floor ? 0 : cur - 1;
+      }
+      next = Math.max(0, Math.min(MAX_QTY, next));
       if (next === cur) return;
       quantities[id] = next;
+      if (next === 0) packCustom[id] = '';
       updateProductCard(id);
+      updateSummary();
+    });
+    els.productGrid.addEventListener('input', function (e) {
+      var input = e.target;
+      if (!input || !input.getAttribute) return;
+      var id = input.getAttribute('data-pack-input');
+      if (!id) return;
+      packCustom[id] = String(input.value || '').slice(0, 40);
+      refreshPackMessage(id);
       updateSummary();
     });
 
@@ -2260,8 +2530,23 @@ const CONFIG = {
     els.recipientName.addEventListener('input', function () { clearFieldError(els.recipientName); });
     els.addressMain.addEventListener('input', function () { clearFieldError(els.addressMain); });
     els.sameRecipient.addEventListener('change', function () { syncRecipient(false); });
-    els.sameDepositor.addEventListener('change', function () { syncDepositor(false); });
-    els.depositorName.addEventListener('input', function () { clearFieldError(els.depositorName); });
+    els.sameDepositor.addEventListener('change', function () {
+      syncDepositor(false);
+      if (!els.sameDepositor.checked) {
+        try { els.depositorName.focus(); } catch (err) {}
+      }
+    });
+    els.depositorName.addEventListener('input', function () {
+      clearFieldError(els.depositorName);
+      updateDepositorDisplay();
+    });
+    els.depositorName.addEventListener('focus', function () {
+      if (els.sameDepositor.checked) {
+        els.sameDepositor.checked = false;
+        syncDepositor(false);
+        try { els.depositorName.setSelectionRange(els.depositorName.value.length, els.depositorName.value.length); } catch (err) {}
+      }
+    });
     els.pickupDate.addEventListener('change', function () {
       updateDateNote();
       clearFieldError(els.pickupDate);
