@@ -2909,24 +2909,19 @@ const CONFIG = {
     if (String(status || '').indexOf('취소') >= 0) return '취소된 주문입니다. 다시 주문하시려면 주문서를 새로 작성해 주세요.';
     return '이미 확인·진행 중인 주문은 태진수산으로 직접 연락 주세요.';
   }
-  // 택배사 이름에 맞는 배송 조회 링크. 택배사를 모르면 네이버 택배조회로 연결합니다.
-  function trackingUrl(carrier, trackingNumber) {
-    var n = String(trackingNumber || '').replace(/\s+/g, '');
-    var enc = encodeURIComponent(n);
-    var c = String(carrier || '').replace(/\s+/g, '');
-    if (!c) return 'https://search.naver.com/search.naver?query=' + encodeURIComponent('택배조회 ' + n);
-    if (c.indexOf('롯데') >= 0) return 'https://www.lotteglogis.com/home/reservation/tracking/linkView?InvNo=' + enc;
-    if (c.toUpperCase().indexOf('CJ') >= 0 || c.indexOf('대한통운') >= 0) return 'https://trace.cjlogistics.com/next/tracking.html?wblNo=' + enc;
-    if (c.indexOf('우체국') >= 0 || c.indexOf('우정') >= 0) return 'https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=' + enc;
-    if (c.indexOf('한진') >= 0) return 'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=' + enc;
-    if (c.indexOf('로젠') >= 0) return 'https://www.ilogen.com/web/personal/trace/' + enc;
-    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(c + ' ' + n);
+  // 택배사는 로젠택배 고정. 배송조회 버튼은 네이버 택배조회('로젠택배 송장번호')로 바로 연결합니다.
+  var FIXED_CARRIER = '로젠택배';
+  function trackingDigits(trackingNumber) {
+    return String(trackingNumber || '').replace(/\D/g, '');
+  }
+  function trackingUrl(trackingNumber) {
+    var digits = trackingDigits(trackingNumber) || String(trackingNumber || '').replace(/\s+/g, '');
+    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(FIXED_CARRIER + ' ' + digits);
   }
   function lookupCardHtml(order) {
     var status = order.status || '-';
     var canCancel = !!order.canCancel;
     var tracking = String(order.trackingNumber || '').trim();
-    var carrier = String(order.carrier || '').trim();
     var html = '';
     html += '<div class="lookup-card" data-order-id="' + esc(order.orderId || '') + '">';
     html += '<div class="lookup-card-head">';
@@ -2949,11 +2944,11 @@ const CONFIG = {
       html += '<div class="lookup-ship" data-role="ship">';
       html += '<div class="lookup-ship-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"></use></svg>배송 조회</div>';
       html += '<div class="lookup-ship-row">';
-      html += '<span class="lookup-ship-carrier">' + (esc(carrier) || '택배사 미기재') + '</span>';
+      html += '<span class="lookup-ship-carrier">' + esc(FIXED_CARRIER) + '</span>';
       html += '<b class="lookup-ship-no" data-role="tracking-number">' + esc(tracking) + '</b>';
       html += '<button type="button" class="btn btn-outline btn-sm lookup-copy-btn" data-act="copy-tracking" data-tracking="' + esc(tracking) + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span></button>';
       html += '</div>';
-      html += '<a class="btn btn-primary btn-sm btn-block lookup-track-link" data-role="tracking-link" href="' + esc(trackingUrl(carrier, tracking)) + '" target="_blank" rel="noopener noreferrer">배송조회 바로가기</a>';
+      html += '<a class="btn btn-primary btn-sm btn-block lookup-track-link" data-role="tracking-link" href="' + esc(trackingUrl(tracking)) + '" target="_blank" rel="noopener noreferrer">배송조회 바로가기</a>';
       html += '</div>';
     } else if (String(status).indexOf('취소') < 0) {
       html += '<p class="lookup-ship-empty">송장번호가 등록되면 여기에서 바로 조회할 수 있습니다.</p>';
