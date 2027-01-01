@@ -792,7 +792,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
           <a class="btn btn-primary btn-lg" href="#order">주문하기 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <a class="btn btn-ghost btn-lg" href="#products">오늘의 굴 보기</a>
         </div>
-        <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bank"></use></svg>무통장 입금 · 주문서는 문자나 카카오톡으로 보내요</p>
+        <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bank"></use></svg>무통장 입금 · 홈페이지에서 바로 주문 접수돼요</p>
       </div>
       <div class="hero-photos" aria-label="태진수산 실사진">
         <figure class="hero-photo hero-photo-main">
@@ -1004,7 +1004,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         <div>
           <p class="section-eyebrow">ORDER SHEET</p>
           <h2 id="orderTitle">주문서 작성</h2>
-          <p class="section-desc">필수 항목만 적으면 주문서가 완성돼요. 완성된 주문서를 문자나 카카오톡으로 보내주세요.</p>
+          <p class="section-desc">필수 항목만 적고 접수하면 바로 주문이 완료돼요.</p>
           <p class="order-lookup-line"><button type="button" class="link-btn" data-open-lookup>이미 주문하셨나요? 주문 조회·취소 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></button></p>
         </div>
       </div>
@@ -1216,7 +1216,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
               <span class="dep-badge" id="summaryDepBadge" hidden>주문자와 다름</span>
             </div>
             <button type="submit" form="orderForm" class="btn btn-primary btn-lg btn-block summary-submit" id="summarySubmitBtn">주문서 완성하기 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-            <p class="summary-foot">주문서를 완성하면 복사·문자 전송 버튼이 나와요.<br>주문 수수료 0원 · 계좌이체만 받습니다.</p>
+            <p class="summary-foot">‘주문서 완성하기’를 누르면 주문이 바로 접수돼요.<br>주문 수수료 0원 · 계좌이체만 받습니다.</p>
           </div>
         </aside>
       </div>
@@ -1230,7 +1230,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         <div>
           <p class="section-eyebrow">HOW TO ORDER</p>
           <h2 id="guideTitle">주문은 이렇게 진행돼요</h2>
-          <p class="section-desc">홈페이지에서 주문서를 만들고, 문자나 카카오톡으로 보내주시면 돼요.</p>
+          <p class="section-desc">홈페이지에서 바로 주문하고, 안내된 계좌로 입금하시면 돼요.</p>
         </div>
       </div>
       <ol class="step-grid">
@@ -1248,9 +1248,9 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         </li>
         <li class="step-card">
           <span class="step-badge">03</span>
-          <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sms"></use></svg></span>
-          <h3>주문서 전송 후 입금</h3>
-          <p>완성된 주문서를 복사해 카카오톡·밴드로 보내거나 문자로 전송하고, 안내된 계좌로 입금해 주세요.</p>
+          <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bank"></use></svg></span>
+          <h3>무통장 입금 · 배송 조회</h3>
+          <p>안내된 계좌로 입금하시면 확인 후 로젠택배로 출고돼요. 상단 ‘주문 조회’에서 휴대폰 번호로 확인할 수 있어요.</p>
         </li>
       </ol>
       <div class="guide-notes">
@@ -1339,7 +1339,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
       <span class="modal-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span>
       <div>
         <h2 id="modalTitle">주문서가 완성됐어요</h2>
-        <p>아래 주문서를 복사해 카카오톡·밴드로 보내거나, 문자로 바로 보내주세요.</p>
+        <p>아래 계좌로 입금하시면 확인 후 로젠택배로 출고돼요.</p>
       </div>
     </div>
     <div class="modal-meta">
@@ -1904,7 +1904,7 @@ const CONFIG = {
     els.modalSmsBtn.disabled = !hasPhone;
     els.modalSmsHint.textContent = hasPhone
       ? '휴대폰에서 누르면 문자 앱에 주문서가 자동으로 채워져요. 내용이 길면 LMS/MMS로 바뀔 수 있어요.'
-      : '문자로 바로 보내기는 작업장 휴대폰 번호(CONFIG.phone)가 입력되면 사용할 수 있어요. 지금은 주문서를 복사해 카카오톡·밴드로 보내 주세요.';
+      : '문자로 바로 보내기는 작업장 휴대폰 번호(CONFIG.phone)가 입력되면 사용할 수 있어요.';
 
     renderProductCards();
     updateSummary();
@@ -2464,7 +2464,7 @@ const CONFIG = {
   }
   function openSms(text) {
     var digits = String(settings.phone || '').replace(/[^0-9+]/g, '');
-    if (!digits) { toast('작업장 휴대폰 번호가 설정되지 않았어요. 주문서를 복사해 보내 주세요.'); return; }
+    if (!digits) { toast('작업장 휴대폰 번호가 설정되지 않았어요.'); return; }
     var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
     var href = 'sms:' + digits + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text);
     try { window.location.href = href; } catch (err) {}
@@ -3400,7 +3400,7 @@ const CONFIG = {
       if (!currentOrder) return;
       copyText(currentOrder.text).then(function (ok) {
         if (ok) {
-          toast('주문서를 복사했어요. 카카오톡·밴드에 붙여넣어 주세요.');
+          toast('주문서를 복사했어요.');
         } else {
           selectOrderText();
           toast('자동 복사가 안 됐어요. 주문서 내용을 길게 눌러 직접 복사해 주세요.');
