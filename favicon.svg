@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>태진수산 굴</title>
+  <!-- 둥근 바탕 (브랜드 네이비) -->
+  <rect x="0" y="0" width="64" height="64" rx="15" ry="15" fill="#0B2239"/>
+  <!-- 굴 껍데기 (부채꼴) -->
+  <path d="M32 54.5 C23.2 48.9 15.4 38.7 14.3 27.5 C13.3 18.4 20.7 11.3 32 11.3 C43.3 11.3 50.7 18.4 49.7 27.5 C48.6 38.7 40.8 48.9 32 54.5 Z" fill="#F6E8CE" stroke="#CDB489" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- 껍데기 결 -->
+  <g fill="none" stroke="#CEB88F" stroke-width="1.9" stroke-linecap="round">
+    <path d="M32 52.5 L32 13"/>
+    <path d="M32 52.5 C29 42 26.2 31 23.6 16.6"/>
+    <path d="M32 52.5 C35 42 37.8 31 40.4 16.6"/>
+    <path d="M32 52.5 C27 44 21 34 18.4 23.2"/>
+    <path d="M32 52.5 C37 44 43 34 45.6 23.2"/>
+  </g>
+  <!-- 진주빛 속살 -->
+  <ellipse cx="32" cy="31" rx="9.6" ry="12" fill="#FFFDF6" stroke="#E2D2B0" stroke-width="1.6"/>
+  <ellipse cx="29.4" cy="27.4" rx="3.3" ry="4.4" fill="#FFFFFF"/>
+</svg>
