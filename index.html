@@ -65,7 +65,7 @@ section[id],#top{scroll-margin-top:84px}
 .btn-block{width:100%}
 
 /* ---------- 헤더 ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line-soft)}
+.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line-soft);box-shadow:0 1px 0 rgba(11,34,57,.02)}
 .header-inner{height:68px;display:flex;align-items:center;gap:22px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.03em;flex:none}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,var(--navy-800),var(--navy-900));display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
@@ -380,7 +380,7 @@ body.modal-open .mobile-bar{display:none !important}
 
 /* ---------- 모달 ---------- */
 .modal-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,20,33,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto}
-.modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:24px;padding:28px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:modalIn .22s ease-out}
+.modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;border-radius:24px;padding:28px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:modalIn .22s ease-out}
 .admin-modal{max-width:660px}
 @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes sheetIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
@@ -458,6 +458,22 @@ body.modal-open{overflow:hidden}
 .lookup-msg.is-err{background:var(--danger-bg);color:var(--danger);border:1px solid #F3CFCD}
 .lookup-msg:empty{display:none}
 .lookup-note{margin-top:12px;font-size:12px;color:var(--slate-500);line-height:1.6;text-align:center}
+.lookup-summary{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.lookup-summary span{font-weight:600;color:var(--slate-500)}
+.lookup-list{display:grid;gap:14px}
+.lookup-list .lookup-card{margin-bottom:0}
+.lookup-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lookup-ship{margin-top:12px;padding:12px 13px;border-radius:12px;background:#F2F8FB;border:1px solid #D9E7F0}
+.lookup-ship-title{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px;font-weight:800;color:var(--navy-800)}
+.lookup-ship-title .icon{width:15px;height:15px}
+.lookup-ship-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lookup-ship-carrier{font-size:12.5px;font-weight:700;color:var(--slate-600);background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:4px 9px;white-space:nowrap}
+.lookup-ship-no{font-size:15px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.lookup-copy-btn{height:34px;padding:0 12px;font-size:12.5px;flex:none}
+.lookup-copy-btn .icon{width:14px;height:14px}
+.lookup-copy-btn.is-copied{background:var(--mint-50);border-color:var(--mint-100);color:#0B5B52}
+.lookup-track-link{text-decoration:none}
+.lookup-ship-empty{margin-top:12px;padding:0 2px;font-size:12.5px;font-weight:600;color:var(--slate-500);line-height:1.55}
 
 /* ---------- 관리자 모달 ---------- */
 .admin-pin-form{display:flex;gap:10px}
@@ -634,6 +650,20 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   .postcode-modal .modal-head h2{font-size:18px}
   .postcode-modal .modal-head p{font-size:12.5px}
   .postcode-embed{flex:1 1 auto;height:auto;max-height:none;min-height:0;border-radius:12px}
+}
+/* 모바일(≤600px): 주문 조회 카드·배송 조회·하단 시트 여백 정돈 */
+@media (max-width:600px){
+  .lookup-card{padding:14px 13px;border-radius:14px}
+  .lookup-rows > div{grid-template-columns:78px minmax(0,1fr);gap:8px}
+  .lookup-rows dd{font-size:13px}
+  .lookup-total{gap:4px 10px}
+  .lookup-total strong{font-size:20px}
+  .lookup-ship{padding:11px 12px}
+  .lookup-ship-row{gap:6px 8px}
+  .lookup-copy-btn{height:36px}
+  .lookup-confirm{padding:12px 13px}
+  .lookup-msg{margin-top:10px}
+  .header-lookup .icon{width:15px;height:15px}
 }
 @media (max-width:360px){
   .container{padding:0 14px}
@@ -1238,17 +1268,13 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
       <span class="modal-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span>
       <div>
         <h2 id="lookupTitle">주문 조회·취소</h2>
-        <p>주문번호와 주문하실 때 적은 휴대폰 번호를 입력해 주세요. 입금 전 주문은 바로 취소할 수 있어요.</p>
+        <p>주문하실 때 적은 휴대폰 번호만 입력하면 주문 내역을 찾아 드려요. 입금 전 주문은 바로 취소할 수 있어요.</p>
       </div>
     </div>
     <form class="lookup-form" id="lookupForm" novalidate>
       <div class="field">
-        <label for="lookupOrderId">주문번호 <span class="req" aria-label="필수">*</span></label>
-        <input class="control" type="text" id="lookupOrderId" name="orderId" autocomplete="off" autocapitalize="characters" placeholder="예) 20270101-1859" maxlength="40" data-autofocus>
-      </div>
-      <div class="field">
         <label for="lookupPhone">주문자 휴대폰 번호 <span class="req" aria-label="필수">*</span></label>
-        <input class="control" type="tel" id="lookupPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+        <input class="control" type="tel" id="lookupPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" data-autofocus>
         <p class="field-hint">주문서에 적은 주문자 휴대폰 번호와 같아야 조회돼요.</p>
       </div>
       <button type="submit" class="btn btn-primary btn-md btn-block lookup-submit" id="lookupSubmitBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg><span id="lookupSubmitText">조회하기</span></button>
@@ -1257,36 +1283,11 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 
     <div class="lookup-result" id="lookupResult" hidden>
       <div class="lookup-result-head">
-        <span class="lookup-order-no">주문번호 <b id="lookupResOrderNo">-</b></span>
-        <span class="lookup-badge" id="lookupResBadge">-</span>
+        <span class="lookup-summary" id="lookupResSummary"></span>
       </div>
-      <div class="lookup-card">
-        <p class="lookup-items" id="lookupResItems"></p>
-        <dl class="lookup-rows">
-          <div><dt>접수 시각</dt><dd id="lookupResCreatedAt" class="num"></dd></div>
-          <div><dt>입금자명</dt><dd id="lookupResDepositor"></dd></div>
-          <div><dt>희망 수령일</dt><dd id="lookupResDate" class="num"></dd></div>
-          <div><dt>받는 분</dt><dd id="lookupResReceiver"></dd></div>
-          <div><dt>받는 주소</dt><dd id="lookupResAddress"></dd></div>
-          <div id="lookupResMemoRow"><dt>요청사항</dt><dd id="lookupResMemo"></dd></div>
-        </dl>
-        <div class="lookup-total">
-          <span>상품 <span id="lookupResSubtotal">0원</span> + 택배비 <span id="lookupResShip">0원</span></span>
-          <strong id="lookupResTotal">0원</strong>
-        </div>
-      </div>
-      <p class="lookup-guide" id="lookupResGuide" hidden></p>
-      <button type="button" class="btn btn-outline btn-md btn-block lookup-cancel-btn" id="lookupCancelBtn" hidden>주문 취소하기</button>
-      <div class="lookup-confirm" id="lookupConfirm" hidden>
-        <p>입금 전 주문만 바로 취소됩니다. 정말 취소하시겠습니까?</p>
-        <div class="lookup-confirm-btns">
-          <button type="button" class="btn btn-outline btn-md" id="lookupConfirmNo">닫기</button>
-          <button type="button" class="btn btn-danger btn-md" id="lookupConfirmYes">취소 확정</button>
-        </div>
-      </div>
-      <p class="lookup-msg" id="lookupResMsg" role="status" aria-live="polite"></p>
+      <div class="lookup-list" id="lookupCards"></div>
     </div>
-    <p class="lookup-note">주문번호는 주문서 완성 화면과 문자에 적힌 번호예요.</p>
+    <p class="lookup-note">주문번호를 몰라도 주문하실 때 적은 휴대폰 번호만으로 조회할 수 있어요.</p>
   </div>
 </div>
 
@@ -1731,31 +1732,13 @@ const CONFIG = {
     els.lookupModal = $('#lookupModal');
     els.lookupCloseBtn = $('#lookupCloseBtn');
     els.lookupForm = $('#lookupForm');
-    els.lookupOrderId = $('#lookupOrderId');
     els.lookupPhone = $('#lookupPhone');
     els.lookupSubmitBtn = $('#lookupSubmitBtn');
     els.lookupSubmitText = $('#lookupSubmitText');
     els.lookupError = $('#lookupError');
     els.lookupResult = $('#lookupResult');
-    els.lookupResOrderNo = $('#lookupResOrderNo');
-    els.lookupResBadge = $('#lookupResBadge');
-    els.lookupResItems = $('#lookupResItems');
-    els.lookupResCreatedAt = $('#lookupResCreatedAt');
-    els.lookupResDepositor = $('#lookupResDepositor');
-    els.lookupResDate = $('#lookupResDate');
-    els.lookupResReceiver = $('#lookupResReceiver');
-    els.lookupResAddress = $('#lookupResAddress');
-    els.lookupResMemoRow = $('#lookupResMemoRow');
-    els.lookupResMemo = $('#lookupResMemo');
-    els.lookupResSubtotal = $('#lookupResSubtotal');
-    els.lookupResShip = $('#lookupResShip');
-    els.lookupResTotal = $('#lookupResTotal');
-    els.lookupResGuide = $('#lookupResGuide');
-    els.lookupCancelBtn = $('#lookupCancelBtn');
-    els.lookupConfirm = $('#lookupConfirm');
-    els.lookupConfirmYes = $('#lookupConfirmYes');
-    els.lookupConfirmNo = $('#lookupConfirmNo');
-    els.lookupResMsg = $('#lookupResMsg');
+    els.lookupResSummary = $('#lookupResSummary');
+    els.lookupCards = $('#lookupCards');
   }
 
   /* ---------- 화면 반영 ---------- */
@@ -2878,17 +2861,18 @@ const CONFIG = {
   }
 
 /* ---------- 주문 조회·취소 ---------- */
-  var lookupData = null;
+  var lookupOrders = [];
   var lookupBusy = false;
+  var lookupPhoneUsed = '';
 
   function lookupBaseUrl() {
     return (CONFIG.googleSheetWebhookUrl || CONFIG.googleSheetPriceUrl || '').trim();
   }
-  function fetchLookup(orderId, phone) {
+  function fetchLookup(phone) {
     var base = lookupBaseUrl();
     if (!base) return Promise.resolve({ ok: false, error: '주문 조회 기능이 아직 설정되지 않았어요.' });
     var digits = String(phone || '').replace(/\D/g, '');
-    var url = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'action=lookup&orderId=' + encodeURIComponent(orderId) + '&phone=' + encodeURIComponent(digits) + '&_=' + Date.now();
+    var url = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'action=lookup&phone=' + encodeURIComponent(digits) + '&_=' + Date.now();
     return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2921,69 +2905,113 @@ const CONFIG = {
     if (s.indexOf('발송') >= 0 || s.indexOf('배송') >= 0) return 'is-shipped';
     return 'is-paid';
   }
-  function setLookupBadge(status) {
-    els.lookupResBadge.textContent = status || '-';
-    els.lookupResBadge.className = 'lookup-badge ' + lookupStatusClass(status);
+  function lookupGuideText(status) {
+    if (String(status || '').indexOf('취소') >= 0) return '취소된 주문입니다. 다시 주문하시려면 주문서를 새로 작성해 주세요.';
+    return '이미 확인·진행 중인 주문은 태진수산으로 직접 연락 주세요.';
   }
-  function setLookupMsg(message, kind) {
-    els.lookupResMsg.textContent = message || '';
-    els.lookupResMsg.className = 'lookup-msg' + (kind ? ' is-' + kind : '');
+  // 택배사 이름에 맞는 배송 조회 링크. 택배사를 모르면 네이버 택배조회로 연결합니다.
+  function trackingUrl(carrier, trackingNumber) {
+    var n = String(trackingNumber || '').replace(/\s+/g, '');
+    var enc = encodeURIComponent(n);
+    var c = String(carrier || '').replace(/\s+/g, '');
+    if (!c) return 'https://search.naver.com/search.naver?query=' + encodeURIComponent('택배조회 ' + n);
+    if (c.indexOf('롯데') >= 0) return 'https://www.lotteglogis.com/home/reservation/tracking/linkView?InvNo=' + enc;
+    if (c.toUpperCase().indexOf('CJ') >= 0 || c.indexOf('대한통운') >= 0) return 'https://trace.cjlogistics.com/next/tracking.html?wblNo=' + enc;
+    if (c.indexOf('우체국') >= 0 || c.indexOf('우정') >= 0) return 'https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=' + enc;
+    if (c.indexOf('한진') >= 0) return 'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=' + enc;
+    if (c.indexOf('로젠') >= 0) return 'https://www.ilogen.com/web/personal/trace/' + enc;
+    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(c + ' ' + n);
   }
-  function setLookupGuide(status, canCancel) {
-    if (canCancel) {
-      els.lookupResGuide.hidden = true;
-      els.lookupResGuide.textContent = '';
-      els.lookupCancelBtn.hidden = false;
-      els.lookupCancelBtn.disabled = false;
-      return;
+  function lookupCardHtml(order) {
+    var status = order.status || '-';
+    var canCancel = !!order.canCancel;
+    var tracking = String(order.trackingNumber || '').trim();
+    var carrier = String(order.carrier || '').trim();
+    var html = '';
+    html += '<div class="lookup-card" data-order-id="' + esc(order.orderId || '') + '">';
+    html += '<div class="lookup-card-head">';
+    html += '<span class="lookup-order-no">주문번호 <b>' + (esc(order.orderId) || '-') + '</b></span>';
+    html += '<span class="lookup-badge ' + lookupStatusClass(status) + '" data-role="badge">' + esc(status) + '</span>';
+    html += '</div>';
+    html += '<p class="lookup-items">' + (esc(order.items) || '-') + '</p>';
+    html += '<dl class="lookup-rows">';
+    html += '<div><dt>접수 시각</dt><dd class="num">' + (esc(order.createdAt) || '-') + '</dd></div>';
+    html += '<div><dt>입금자명</dt><dd>' + (esc(order.depositorMasked) || '-') + '</dd></div>';
+    html += '<div><dt>희망 수령일</dt><dd class="num">' + (esc(order.deliveryDate) || '-') + '</dd></div>';
+    html += '<div><dt>받는 분</dt><dd>' + (esc(order.receiverNameMasked) || '-') + '</dd></div>';
+    html += '<div><dt>받는 주소</dt><dd>' + (esc(order.addressMasked) || '-') + '</dd></div>';
+    html += '</dl>';
+    html += '<div class="lookup-total">';
+    html += '<span>상품 ' + won(order.productTotal) + ' + 택배비 ' + won(order.shipFee) + '</span>';
+    html += '<strong>' + won(order.total) + '</strong>';
+    html += '</div>';
+    if (tracking) {
+      html += '<div class="lookup-ship" data-role="ship">';
+      html += '<div class="lookup-ship-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"></use></svg>배송 조회</div>';
+      html += '<div class="lookup-ship-row">';
+      html += '<span class="lookup-ship-carrier">' + (esc(carrier) || '택배사 미기재') + '</span>';
+      html += '<b class="lookup-ship-no" data-role="tracking-number">' + esc(tracking) + '</b>';
+      html += '<button type="button" class="btn btn-outline btn-sm lookup-copy-btn" data-act="copy-tracking" data-tracking="' + esc(tracking) + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span></button>';
+      html += '</div>';
+      html += '<a class="btn btn-primary btn-sm btn-block lookup-track-link" data-role="tracking-link" href="' + esc(trackingUrl(carrier, tracking)) + '" target="_blank" rel="noopener noreferrer">배송조회 바로가기</a>';
+      html += '</div>';
+    } else if (String(status).indexOf('취소') < 0) {
+      html += '<p class="lookup-ship-empty">송장번호가 등록되면 여기에서 바로 조회할 수 있습니다.</p>';
     }
-    els.lookupCancelBtn.hidden = true;
-    els.lookupResGuide.hidden = false;
-    if (String(status || '').indexOf('취소') >= 0) {
-      els.lookupResGuide.textContent = '취소된 주문입니다. 다시 주문하시려면 주문서를 새로 작성해 주세요.';
-    } else {
-      els.lookupResGuide.textContent = '이미 확인·진행 중인 주문은 태진수산으로 직접 연락 주세요.';
-    }
+    html += '<p class="lookup-guide" data-role="guide"' + (canCancel ? ' hidden' : '') + '>' + (canCancel ? '' : esc(lookupGuideText(status))) + '</p>';
+    html += '<button type="button" class="btn btn-outline btn-md btn-block lookup-cancel-btn" data-act="cancel-ask"' + (canCancel ? '' : ' hidden') + '>주문 취소하기</button>';
+    html += '<div class="lookup-confirm" data-role="confirm" hidden>';
+    html += '<p>입금 전 주문만 바로 취소됩니다. 정말 취소하시겠습니까?</p>';
+    html += '<div class="lookup-confirm-btns">';
+    html += '<button type="button" class="btn btn-outline btn-md" data-act="cancel-no">닫기</button>';
+    html += '<button type="button" class="btn btn-danger btn-md" data-act="cancel-yes">취소 확정</button>';
+    html += '</div></div>';
+    html += '<p class="lookup-msg" data-role="msg" role="status" aria-live="polite"></p>';
+    html += '</div>';
+    return html;
   }
-  function renderLookup(data) {
-    lookupData = data;
-    els.lookupSubmitBtn.disabled = false;
-    els.lookupSubmitText.textContent = '조회하기';
-    els.lookupResOrderNo.textContent = data.orderId || '-';
-    setLookupBadge(data.status);
-    els.lookupResItems.textContent = data.items || '-';
-    els.lookupResCreatedAt.textContent = data.createdAt || '-';
-    els.lookupResDepositor.textContent = data.depositor || '-';
-    els.lookupResDate.textContent = data.deliveryDate || '-';
-    els.lookupResReceiver.textContent = data.receiverName || '-';
-    els.lookupResAddress.textContent = data.address || '-';
-    if (data.memo) {
-      els.lookupResMemoRow.hidden = false;
-      els.lookupResMemo.textContent = data.memo;
-    } else {
-      els.lookupResMemoRow.hidden = true;
-      els.lookupResMemo.textContent = '';
-    }
-    els.lookupResSubtotal.textContent = won(data.productTotal);
-    els.lookupResShip.textContent = won(data.shipFee);
-    els.lookupResTotal.textContent = won(data.total);
-    els.lookupConfirm.hidden = true;
-    els.lookupConfirmYes.disabled = false;
-    els.lookupConfirmNo.disabled = false;
-    els.lookupConfirmYes.textContent = '취소 확정';
-    setLookupMsg('');
-    setLookupGuide(data.status, !!data.canCancel);
+  function renderLookupList(orders, phone) {
+    lookupOrders = orders;
+    lookupPhoneUsed = phone;
+    els.lookupCards.innerHTML = orders.map(lookupCardHtml).join('');
+    els.lookupResSummary.innerHTML = orders.length > 1
+      ? '휴대폰 번호로 찾은 주문 ' + orders.length + '건 <span>(최신순)</span>'
+      : '주문 1건을 찾았어요';
     els.lookupResult.hidden = false;
   }
+  function setCardBadge(card, status) {
+    var badge = card.querySelector('[data-role="badge"]');
+    if (!badge) return;
+    badge.textContent = status || '-';
+    badge.className = 'lookup-badge ' + lookupStatusClass(status);
+  }
+  function setCardMsg(card, message, kind) {
+    var msg = card.querySelector('[data-role="msg"]');
+    if (!msg) return;
+    msg.textContent = message || '';
+    msg.className = 'lookup-msg' + (kind ? ' is-' + kind : '');
+  }
+  function setCardGuide(card, status, canCancel) {
+    var guide = card.querySelector('[data-role="guide"]');
+    var btn = card.querySelector('[data-act="cancel-ask"]');
+    if (canCancel) {
+      guide.hidden = true;
+      guide.textContent = '';
+      btn.hidden = false;
+      btn.disabled = false;
+      return;
+    }
+    btn.hidden = true;
+    guide.hidden = false;
+    guide.textContent = lookupGuideText(status);
+  }
   function openLookupModal(prefill) {
-    lookupData = null;
+    lookupOrders = [];
     lookupBusy = false;
     els.lookupError.textContent = '';
     els.lookupResult.hidden = true;
-    els.lookupConfirm.hidden = true;
-    setLookupMsg('');
+    els.lookupCards.innerHTML = '';
     if (prefill) {
-      els.lookupOrderId.value = prefill.orderId || '';
       els.lookupPhone.value = formatPhone(prefill.phone || '');
     }
     openModal(els.lookupBackdrop, els.lookupModal);
@@ -2991,14 +3019,8 @@ const CONFIG = {
   function handleLookupSubmit(e) {
     if (e) e.preventDefault();
     if (lookupBusy) return;
-    var id = els.lookupOrderId.value.trim().replace(/\s+/g, '');
     var phone = els.lookupPhone.value.trim();
     els.lookupError.textContent = '';
-    if (!id) {
-      els.lookupError.textContent = '주문번호를 입력해 주세요.';
-      try { els.lookupOrderId.focus(); } catch (err) {}
-      return;
-    }
     if (!isValidPhone(phone)) {
       els.lookupError.textContent = '주문자 휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)';
       try { els.lookupPhone.focus(); } catch (err) {}
@@ -3008,64 +3030,127 @@ const CONFIG = {
     els.lookupSubmitBtn.disabled = true;
     els.lookupSubmitText.textContent = '조회 중…';
     els.lookupResult.hidden = true;
-    setLookupMsg('');
-    fetchLookup(id, phone).then(function (data) {
+    fetchLookup(phone).then(function (data) {
       lookupBusy = false;
       els.lookupSubmitBtn.disabled = false;
       els.lookupSubmitText.textContent = '조회하기';
+      var list = [];
       if (data && data.ok) {
-        renderLookup(data);
+        if (data.orders && data.orders.length) list = data.orders;
+        else if (data.orderId) list = [data];
+      }
+      if (list.length) {
+        renderLookupList(list, phone);
       } else {
-        lookupData = null;
-        els.lookupError.textContent = (data && data.error) || '주문번호와 연락처가 일치하는 주문을 찾을 수 없습니다.';
+        lookupOrders = [];
+        els.lookupCards.innerHTML = '';
+        els.lookupError.textContent = (data && data.error) || '이 휴대폰 번호로 등록된 주문을 찾을 수 없습니다. 주문하실 때 입력한 번호를 확인해 주세요.';
       }
     });
   }
-  function showLookupCancelConfirm() {
-    if (!lookupData || !lookupData.canCancel || lookupBusy) return;
-    els.lookupCancelBtn.hidden = true;
-    els.lookupConfirm.hidden = false;
-    setLookupMsg('');
-    try { els.lookupConfirmYes.focus(); } catch (err) {}
+  function findLookupOrder(orderId) {
+    for (var i = 0; i < lookupOrders.length; i++) {
+      if (String(lookupOrders[i].orderId) === String(orderId)) return lookupOrders[i];
+    }
+    return null;
   }
-  function hideLookupCancelConfirm() {
-    els.lookupConfirm.hidden = true;
-    if (lookupData && lookupData.canCancel) els.lookupCancelBtn.hidden = false;
+  function legacyCopyText(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (err) { return false; }
   }
-  function confirmLookupCancel() {
-    if (!lookupData || lookupBusy) return;
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copyTracking(btn) {
+    var num = btn.getAttribute('data-tracking') || '';
+    var span = btn.querySelector('span');
+    copyText(num).then(function (ok) {
+      if (ok) {
+        if (span) span.textContent = '복사됨';
+        btn.classList.add('is-copied');
+        toast('송장번호를 복사했어요.');
+        setTimeout(function () { if (span) span.textContent = '복사'; btn.classList.remove('is-copied'); }, 1800);
+      } else {
+        toast('복사하지 못했어요. 송장번호를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+  function confirmCancelFor(card, order) {
+    if (!order || !order.canCancel || lookupBusy) return;
     lookupBusy = true;
-    els.lookupConfirmYes.disabled = true;
-    els.lookupConfirmNo.disabled = true;
-    els.lookupConfirmYes.textContent = '취소 처리 중…';
-    postCancel(lookupData.orderId, els.lookupPhone.value.trim()).then(function (data) {
+    var confirm = card.querySelector('[data-role="confirm"]');
+    var yes = card.querySelector('[data-act="cancel-yes"]');
+    var no = card.querySelector('[data-act="cancel-no"]');
+    yes.disabled = true;
+    no.disabled = true;
+    yes.textContent = '취소 처리 중…';
+    postCancel(order.orderId, lookupPhoneUsed || els.lookupPhone.value.trim()).then(function (data) {
       lookupBusy = false;
-      els.lookupConfirmYes.disabled = false;
-      els.lookupConfirmNo.disabled = false;
-      els.lookupConfirmYes.textContent = '취소 확정';
-      els.lookupConfirm.hidden = true;
+      yes.disabled = false;
+      no.disabled = false;
+      yes.textContent = '취소 확정';
+      confirm.hidden = true;
       if (data && data.ok) {
-        lookupData.canCancel = false;
-        lookupData.status = data.status || '고객취소';
-        setLookupBadge(lookupData.status);
-        setLookupGuide(lookupData.status, false);
-        setLookupMsg('주문이 취소됐어요. 아직 입금하지 않으셨다면 송금하지 않으셔도 됩니다.', 'ok');
+        order.canCancel = false;
+        order.status = data.status || '고객취소';
+        setCardBadge(card, order.status);
+        setCardGuide(card, order.status, false);
+        setCardMsg(card, '주문이 취소됐어요. 아직 입금하지 않으셨다면 송금하지 않으셔도 됩니다.', 'ok');
         toast('주문이 취소됐어요.');
       } else {
         if (data && data.status) {
-          lookupData.status = data.status;
-          lookupData.canCancel = false;
-          setLookupBadge(data.status);
+          order.status = data.status;
+          order.canCancel = false;
+          setCardBadge(card, data.status);
         }
-        setLookupGuide(lookupData.status, !!lookupData.canCancel);
-        setLookupMsg((data && data.error) || '취소하지 못했어요. 잠시 후 다시 시도해 주세요.', 'err');
+        setCardGuide(card, order.status, !!order.canCancel);
+        setCardMsg(card, (data && data.error) || '취소하지 못했어요. 잠시 후 다시 시도해 주세요.', 'err');
       }
     });
+  }
+  function handleLookupCardsClick(e) {
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'copy-tracking') { copyTracking(btn); return; }
+    var card = btn.closest ? btn.closest('.lookup-card') : null;
+    if (!card) return;
+    var order = findLookupOrder(card.getAttribute('data-order-id'));
+    if (!order) return;
+    if (act === 'cancel-ask') {
+      if (!order.canCancel || lookupBusy) return;
+      card.querySelector('[data-act="cancel-ask"]').hidden = true;
+      var confirm = card.querySelector('[data-role="confirm"]');
+      confirm.hidden = false;
+      setCardMsg(card, '');
+      var yes = confirm.querySelector('[data-act="cancel-yes"]');
+      try { yes.focus(); } catch (err) {}
+    } else if (act === 'cancel-no') {
+      card.querySelector('[data-role="confirm"]').hidden = true;
+      if (order.canCancel) card.querySelector('[data-act="cancel-ask"]').hidden = false;
+    } else if (act === 'cancel-yes') {
+      confirmCancelFor(card, order);
+    }
   }
   function openLookupFromOrder() {
     var order = currentOrder;
     if (!order) { openLookupModal(null); return; }
-    var pre = { orderId: order.orderNo, phone: order.ordererPhone };
+    var pre = { phone: order.ordererPhone };
     var pending = (sheetAttempt && sheetAttempt.promise) ? sheetAttempt.promise : Promise.resolve();
     els.modalLookupBtn.disabled = true;
     Promise.resolve(pending).then(function () {
@@ -3280,14 +3365,11 @@ const CONFIG = {
       if (e.target === els.lookupBackdrop) closeModal(els.lookupBackdrop);
     });
     els.lookupForm.addEventListener('submit', handleLookupSubmit);
-    els.lookupOrderId.addEventListener('input', function () { els.lookupError.textContent = ''; });
     els.lookupPhone.addEventListener('input', function () {
       els.lookupPhone.value = formatPhone(els.lookupPhone.value);
       els.lookupError.textContent = '';
     });
-    els.lookupCancelBtn.addEventListener('click', showLookupCancelConfirm);
-    els.lookupConfirmNo.addEventListener('click', hideLookupCancelConfirm);
-    els.lookupConfirmYes.addEventListener('click', confirmLookupCancel);
+    els.lookupCards.addEventListener('click', handleLookupCardsClick);
     els.modalLookupBtn.addEventListener('click', openLookupFromOrder);
 
     document.addEventListener('keydown', function (e) {
