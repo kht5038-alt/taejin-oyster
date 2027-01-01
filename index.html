@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B2239">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="shortcut icon" href="/favicon.ico">
@@ -2072,12 +2075,13 @@ const CONFIG = {
     var attempts = [];
     if (sheetUrl) {
       attempts.push(function () {
-        return fetchJson(sheetUrl + (sheetUrl.indexOf('?') >= 0 ? '&' : '?') + 'action=config&t=' + Date.now());
+        // 캐시 무력화: 호출할 때마다 매번 다른 _ 타임스탬프를 붙이고 fetch도 no-store로 보낸다
+        return fetchJson(sheetUrl + (sheetUrl.indexOf('?') >= 0 ? '&' : '?') + 'action=config&_=' + Date.now() + '&t=' + Date.now());
       });
     }
     if (jsonUrl) {
       attempts.push(function () {
-        return fetchJson(jsonUrl + (jsonUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now());
+        return fetchJson(jsonUrl + (jsonUrl.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now() + '&t=' + Date.now());
       });
     }
     var chain = Promise.resolve(null);
@@ -2110,6 +2114,21 @@ const CONFIG = {
       return true;
     });
   }
+  /* ---------- 탭 복귀·뒤로가기(bfcache) 캐시 차단: 최신 시세 다시 불러오기 ---------- */
+  var REMOTE_REFRESH_COOLDOWN_MS = 5000;
+  var lastRemoteRefreshAt = 0;
+  function refreshRemoteOnReturn() {
+    if (!((CONFIG.googleSheetPriceUrl || '').trim() || (CONFIG.configJsonUrl || '').trim())) return;
+    var now = Date.now();
+    if (now - lastRemoteRefreshAt < REMOTE_REFRESH_COOLDOWN_MS) return; // 짧은 시간 안 연타 방지
+    lastRemoteRefreshAt = now;
+    // 성공하면 loadRemoteIntoPage 안에서 applySettings()가 가격·공지·품절·요약 합계까지 다시 그린다
+    loadRemoteIntoPage(false, false);
+  }
+  window.addEventListener('pageshow', function () { refreshRemoteOnReturn(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') refreshRemoteOnReturn();
+  });
   function sendOrderToSheet(order) {
     var url = (CONFIG.googleSheetWebhookUrl || '').trim();
     if (!url) return Promise.resolve({ status: 'off' });
@@ -2895,6 +2914,7 @@ const CONFIG = {
     syncRecipient(true);
     syncDepositor(true);
     syncChips();
+    lastRemoteRefreshAt = Date.now(); // 첫 로드 직후 pageshow가 와도 바로 다시 부르지 않도록
     loadRemoteIntoPage(false, false);
     // 카카오(Daum) 우편번호 스크립트를 미리 불러 둔다 — 실패(오프라인·차단)하면 기본 주소 직접 입력 모드로 자동 전환
     ensureDaumPostcode().then(function (ok) {
